@@ -7,9 +7,9 @@ const App: React.FC = () => {
       id: "chatbot",
       object: "chatbot",
       created_at: Date.now(),
-      name: "Chatbot",
-      description: "This is a sample chatbot.",
-      model: "default",
+      name: "RELI Chat",
+      description: "Secure internal AI assistant for RELI teams.",
+      model: "",
       metadata: {
         logo: "Avatar_Default.svg",
       },

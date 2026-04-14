@@ -25,6 +25,15 @@ export interface IFileEntity {
   isRemote?: boolean;
 }
 
+export interface IThreadSummary {
+  id: string;
+  title: string;
+  main_context: string;
+  created_at: string;
+  updated_at: string;
+  attachment_count: number;
+}
+
 export interface IChatItem {
   id: string;
   role?: string;
@@ -45,7 +54,7 @@ export interface IChatItem {
 }
 
 export interface ChatInputProps {
-  onSubmit: (message: string) => void;
+  onSubmit: (message: string, files: File[]) => void;
   isGenerating: boolean;
   currentUserMessage?: string;
 }
@@ -67,7 +76,7 @@ export interface IUserMessageProps {
 export interface ChatContextType {
   messageList: IChatItem[];
   isResponding: boolean;
-  onSend: (message: string) => void;
+  onSend: (message: string, files: File[]) => void;
 }
 
 export interface AgentPreviewChatBotProps {

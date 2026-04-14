@@ -1,109 +1,401 @@
 .container {
+  background:
+    radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--colorBrandBackground) 10%, transparent) 0%, transparent 40%),
+    radial-gradient(circle at 88% 10%, color-mix(in srgb, var(--colorPaletteSeafoamBackground2) 22%, transparent) 0%, transparent 35%),
+    var(--colorNeutralBackground2);
   display: flex;
-  flex-direction: column;
   height: 100vh;
   width: 100%;
-  background-color: var(--colorNeutralBackground1);
 }
 
-.topBar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 16px;
-  border-bottom: 1px solid var(--colorNeutralStroke1);
-  background-color: var(--colorNeutralBackground2);
+.mainLayout {
+  display: grid;
+  flex: 1;
+  gap: 14px;
+  grid-template-columns: 288px minmax(0, 1fr);
+  padding: 14px;
 }
 
-.leftSection, .rightSection {
+.mainLayoutCollapsed {
+  grid-template-columns: 92px minmax(0, 1fr);
+}
+
+.sidebar,
+.sidebarCollapsed {
+  background: var(--colorNeutralBackground1);
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: 16px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
   display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 12px;
+}
+
+.sidebarCollapsed {
+  width: 92px;
+}
+
+.brandBlock {
   align-items: center;
+  display: flex;
   gap: 8px;
 }
 
-.agentIcon {
-  width: 24px;
-  height: 24px;
-  border-radius: 4px;
+.brandIcon {
+  border-radius: 10px;
+  height: 34px;
+  width: 34px;
 }
 
-.emptyStateAgentIcon {
-  width: 64px;
-  height: 64px;
+.brandTitle {
+  color: var(--colorNeutralForeground1);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.brandSubtitle {
+  color: var(--colorNeutralForeground3);
+  font-size: 12px;
+}
+
+.collapseButton {
+  margin-left: auto;
+}
+
+.sidebarActions {
+  display: flex;
+  gap: 8px;
+}
+
+.threadList {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 1px;
+}
+
+.threadCard,
+.threadCardActive {
+  border-radius: 12px;
+  display: block;
+  padding: 4px;
+  transition: background 0.15s ease;
+}
+
+.threadCard {
+  background: transparent;
+}
+
+.threadCardActive {
+  background: color-mix(in srgb, var(--colorBrandBackground) 12%, transparent);
+}
+
+.threadItem,
+.threadItemActive {
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 9px;
+  text-align: left;
+  transition: background 0.15s ease;
+  width: 100%;
+}
+
+.threadRow {
+  align-items: flex-start;
+  display: grid;
+  gap: 2px;
+  grid-template-columns: 1fr auto;
+}
+
+.threadItem:hover {
+  background: var(--colorNeutralBackground2Hover);
+}
+
+.threadItemActive {
+  background: color-mix(in srgb, var(--colorBrandBackground) 16%, transparent);
+}
+
+.threadTitle {
+  color: var(--colorNeutralForeground1);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.threadMeta {
+  color: var(--colorNeutralForeground3);
+  display: flex;
+  font-size: 11px;
+  gap: 8px;
+}
+
+.threadMenuButton {
+  margin-top: 4px;
+  min-width: 28px;
+}
+
+.sidebarFooter {
+  border-top: 1px solid var(--colorNeutralStroke2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.themeControls {
+  display: flex;
+  gap: 6px;
+}
+
+.sidebarBottomActions {
+  display: flex;
+  gap: 6px;
+}
+
+.mainPanel {
+  background: var(--colorNeutralBackground1);
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: 18px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.topBar {
+  align-items: center;
+  background: var(--colorNeutralBackground2);
+  border-bottom: 1px solid var(--colorNeutralStroke2);
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 10px 14px;
+}
+
+.leftSection,
+.rightSection {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.agentIcon {
   border-radius: 8px;
+  height: 26px;
+  width: 26px;
 }
 
 .agentName {
-  font-weight: 600;
+  color: var(--colorNeutralForeground1);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.contextPill {
+  background: var(--colorPaletteGreenBackground1);
+  border: 1px solid var(--colorPaletteGreenBorder1);
+  border-radius: 999px;
+  color: var(--colorPaletteGreenForeground2);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+}
+
+.contextBar {
+  background: var(--colorNeutralBackground3);
+  border-bottom: 1px solid var(--colorNeutralStroke2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 14px 12px;
+}
+
+.contextHeader {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.contextTitle {
+  color: var(--colorNeutralForeground1);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.contextDescription {
+  color: var(--colorNeutralForeground3);
+  font-size: 12px;
+}
+
+.contextEditor {
+  background: var(--colorNeutralBackground1);
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+}
+
+.contextInput {
+  background: var(--colorNeutralBackground1);
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: 8px;
+  color: var(--colorNeutralForeground1);
+  font-size: 13px;
+  min-height: 72px;
+  padding: 10px 12px;
+  resize: vertical;
+  width: 100%;
+}
+
+.contextActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.attachmentBar {
+  align-items: center;
+  background: var(--colorNeutralBackground1);
+  border-bottom: 1px solid var(--colorNeutralStroke2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px;
+}
+
+.attachmentChip {
+  align-items: center;
+  background: var(--colorNeutralBackground2);
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: 999px;
+  color: var(--colorNeutralForeground2);
+  display: inline-flex;
+  font-size: 12px;
+  gap: 8px;
+  max-width: 100%;
+  padding: 4px 10px;
+}
+
+.attachmentStatus {
+  color: var(--colorNeutralForeground3);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.removeAttachmentButton {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--colorNeutralForeground3);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 14px;
+  height: 16px;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  width: 16px;
+}
+
+.removeAttachmentButton:hover {
+  color: var(--colorNeutralForeground1);
+}
+
+.errorBanner {
+  background: var(--colorPaletteRedBackground1);
+  border: 1px solid var(--colorPaletteRedBorder1);
+  border-radius: 10px;
+  color: var(--colorPaletteRedForeground2);
+  font-size: 12px;
+  margin: 10px 14px 0;
+  padding: 8px 10px;
 }
 
 .content {
   display: flex;
   flex: 1;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-
-  box-sizing: border-box;
-  width: 50%;
-  margin: 5px auto;
-}
-
-.menuButtonContainer {
-  position: relative;
-  display: inline-block;
+  min-height: 0;
+  padding: 12px 14px 14px;
 }
 
 .emptyChatContainer {
+  align-items: center;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  align-items: center;
-
-  padding: 24px;
-
+  gap: 12px;
+  margin: 4px auto 10px;
+  max-width: 760px;
   text-align: center;
 }
 
-.menuButton {
-  position: relative;
+.emptyStateAgentIcon {
+  border-radius: 12px;
+  height: 56px;
+  width: 56px;
 }
 
-.menu {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  background-color: var(--colorNeutralBackground1);
-  border: 1px solid var(--colorNeutralStroke1);
-  border-radius: 4px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  z-index: 1000;
-  min-width: 200px;
-  display: none;
-}
-
-.menuButtonContainer:hover .menu,
-.menuButton:focus-within .menu {
-  display: block;
-}
-
-.menuItem {
+.quickPromptRow {
   display: flex;
-  align-items: center;
-  padding: 8px 16px;
-  cursor: pointer;
+  flex-wrap: wrap;
   gap: 8px;
+  justify-content: center;
 }
 
-.menuItem:hover {
-  background-color: var(--colorNeutralBackground2);
+.quickPromptButton {
+  background: var(--colorNeutralBackground1);
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: 999px;
+  color: var(--colorNeutralForeground2);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 7px 12px;
+  transition: all 0.16s ease;
+}
+
+.quickPromptButton:hover {
+  background: var(--colorNeutralBackground1Hover);
+  border-color: var(--colorBrandStroke1);
+  color: var(--colorBrandForeground1);
+}
+
+.loadingContainer {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  width: 100%;
 }
 
 .externalLink {
-  text-decoration: none;
+  align-items: center;
   color: inherit;
   display: flex;
-  align-items: center;
+  text-decoration: none;
   width: 100%;
+}
+
+@media (max-width: 1080px) {
+  .mainLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar,
+  .sidebarCollapsed {
+    width: auto;
+  }
 }

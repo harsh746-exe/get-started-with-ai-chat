@@ -48,3 +48,23 @@ class Message(pydantic.BaseModel):
 
 class ChatRequest(pydantic.BaseModel):
     messages: list[Message]
+
+
+class ChatTurnRequest(pydantic.BaseModel):
+    # New mode
+    thread_id: Optional[str] = None
+    message: Optional[str] = None
+    model: Optional[str] = None
+    web_search: bool = False
+    web_search_max_uses: Optional[int] = None
+    # Backward-compatible mode
+    messages: Optional[list[Message]] = None
+
+
+class CreateThreadRequest(pydantic.BaseModel):
+    title: Optional[str] = None
+
+
+class UpdateThreadRequest(pydantic.BaseModel):
+    title: Optional[str] = None
+    main_context: Optional[str] = None

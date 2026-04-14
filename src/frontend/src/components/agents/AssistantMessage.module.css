@@ -1,87 +1,138 @@
 .assistantMessageContainer {
+  align-self: stretch;
+  background: color-mix(in srgb, var(--colorNeutralBackground1) 94%, transparent);
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
-  padding: 16px;
-  margin-bottom: 16px;
-  background-color: var(--colorNeutralBackground1);
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  gap: 10px;
+  max-width: 860px;
+  padding: 12px 14px;
 }
 
 .messageHeader {
+  align-items: center;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
 }
 
 .avatarAndName {
-  display: flex;
   align-items: center;
+  display: flex;
+  gap: 8px;
 }
 
 .avatar {
-  width: 32px;
-  height: 32px;
-  margin-right: 8px;
-  border-radius: 50%;
-  overflow: hidden;
-  background-color: var(--colorNeutralBackground3);
-  display: flex;
   align-items: center;
+  background: var(--colorNeutralBackground2);
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: 10px;
+  display: inline-flex;
+  height: 28px;
   justify-content: center;
-}
-
-.avatarImage {
-  max-width: 100%;
-  max-height: 100%;
+  overflow: hidden;
+  width: 28px;
 }
 
 .botName {
+  color: var(--colorNeutralForeground2);
+  font-size: 12px;
   font-weight: 600;
-  color: var(--colorNeutralForeground1);
+  letter-spacing: 0.02em;
 }
 
-.actions {
-  display: flex;
+.messageActions {
+  align-items: center;
+  display: inline-flex;
+  gap: 4px;
+}
+
+.copyButton {
+  color: var(--colorNeutralForeground3);
+}
+
+.deleteButton {
+  color: var(--colorNeutralForeground3);
 }
 
 .messageContent {
-  margin-bottom: 12px;
+  color: var(--colorNeutralForeground1);
 }
 
-.messageFootnote {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--colorNeutralStroke2);
-  font-size: 12px;
+.loadingRow {
+  align-items: center;
+  color: var(--colorNeutralForeground3);
+  display: inline-flex;
+  gap: 8px;
+  padding: 4px 0;
 }
 
 .references {
-  margin-bottom: 8px;
+  border-top: 1px solid var(--colorNeutralStroke2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+}
+
+.referencesLabel {
+  color: var(--colorNeutralForeground3);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
 }
 
 .referenceList {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .reference {
-  background-color: var(--colorNeutralBackground3);
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 12px;
-  cursor: pointer;
+  background: var(--colorNeutralBackground3);
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: 999px;
+  color: var(--colorNeutralForeground2);
+  font-size: 11px;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 3px 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.reference:hover {
-  background-color: var(--colorNeutralBackground4);
+.referenceLink {
+  background: var(--colorNeutralBackground3);
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: 999px;
+  color: var(--colorBrandForeground1);
+  font-size: 11px;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 3px 9px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.referenceLink:hover {
+  text-decoration: underline;
+}
+
+.usageInfo {
+  border-top: 1px solid var(--colorNeutralStroke2);
+  margin-top: 2px;
+  padding-top: 8px;
 }
 
 .disclaimer {
-  font-size: 12px;
-  color: var(--colorNeutralForeground3);
-  margin-top: 12px;
-  font-style: italic;
+  color: var(--colorNeutralForeground4);
+  font-size: 11px;
+}
+
+@media (max-width: 780px) {
+  .assistantMessageContainer {
+    padding: 10px 12px;
+  }
 }

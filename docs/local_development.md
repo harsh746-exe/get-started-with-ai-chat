@@ -149,5 +149,7 @@ To update the knowledge base that the RAG system uses:
 
 #### Model Configuration
 - Change the chat completion model via the `AZURE_AI_CHAT_DEPLOYMENT_NAME` environment variable
+- Optionally expose multiple chat deployments in the UI Settings panel by setting `AZURE_AI_CHAT_DEPLOYMENT_NAMES` to a comma-separated list (for example: `gpt-4.1,opus-4.6,gpt-4o-mini`)
+- For Claude deployments in Foundry, set `AZURE_AI_ANTHROPIC_BASE_URL` (for example `https://<resource>.services.ai.azure.com/anthropic`) and list deployment names in `AZURE_AI_ANTHROPIC_MODELS` (for example `claude-opus-4-6`)
 - Adjust embedding model via the `AZURE_AI_EMBED_DEPLOYMENT_NAME` environment variable
 

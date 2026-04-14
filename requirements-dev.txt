@@ -1,3 +1,4 @@
 -r src/requirements.txt
+httpx
 ruff
 pre-commit

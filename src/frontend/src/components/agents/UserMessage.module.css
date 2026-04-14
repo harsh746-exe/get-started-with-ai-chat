@@ -1,86 +1,80 @@
 .userMessageContainer {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--colorBrandBackground) 14%, var(--colorNeutralBackground1));
+  border: 1px solid color-mix(in srgb, var(--colorBrandStroke1) 25%, var(--colorNeutralStroke2));
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
-  padding: 16px;
-  margin-bottom: 16px;
-  background-color: var(--colorNeutralBackground2);
-  border-radius: 8px;
+  gap: 8px;
+  max-width: min(760px, 92%);
+  padding: 10px 12px;
 }
 
 .userMessageHeader {
+  align-items: center;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
 }
 
 .userInfo {
-  display: flex;
   align-items: center;
+  display: flex;
   gap: 8px;
 }
 
 .userAvatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background-color: var(--colorBrandBackground);
-  color: var(--colorNeutralForegroundOnBrand);
-  display: flex;
   align-items: center;
+  background: var(--colorBrandBackground);
+  border-radius: 999px;
+  color: var(--colorNeutralForegroundOnBrand);
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 700;
+  height: 24px;
   justify-content: center;
-  font-size: 12px;
-  font-weight: 600;
+  letter-spacing: 0.02em;
+  width: 34px;
 }
 
 .timestamp {
-  font-size: 12px;
+  color: var(--colorNeutralForeground3);
+  font-size: 11px;
+}
+
+.editButton {
   color: var(--colorNeutralForeground3);
 }
 
-.messageActions {
-  display: flex;
-}
-
 .messageContent {
-  width: 100%;
+  color: var(--colorNeutralForeground1);
 }
 
 .attachments {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
+  gap: 6px;
 }
 
 .attachment {
-  display: flex;
-  align-items: center;
-  background-color: var(--colorNeutralBackground3);
-  padding: 6px 10px;
-  border-radius: 4px;
-  gap: 8px;
+  background: var(--colorNeutralBackground1);
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: 999px;
+  color: var(--colorNeutralForeground2);
+  max-width: 100%;
+  padding: 3px 9px;
 }
 
 .attachmentName {
-  font-size: 12px;
-  color: var(--colorBrandForeground1);
-  cursor: pointer;
-  text-decoration: underline;
+  display: block;
+  font-size: 11px;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.removeButton {
-  background: none;
-  border: none;
-  color: var(--colorNeutralForeground3);
-  cursor: pointer;
-  padding: 0;
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.removeButton:hover {
-  color: var(--colorNeutralForeground1);
+@media (max-width: 780px) {
+  .userMessageContainer {
+    max-width: 100%;
+  }
 }

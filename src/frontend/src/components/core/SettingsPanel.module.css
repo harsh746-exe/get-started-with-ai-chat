@@ -1,13 +1,44 @@
 .panel {
-  width: 320px;
+  width: min(420px, 100vw);
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
+  padding-bottom: 12px;
 }
 
-.settingsButton {
-  margin: 8px;
+.section {
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+
+.sectionTitle {
+  font-weight: 600;
+}
+
+.sectionDescription {
+  color: var(--colorNeutralForeground3);
+}
+
+.modelOptionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toggleRow {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.actionRow {
+  display: flex;
+  justify-content: flex-end;
 }
