@@ -145,8 +145,17 @@ def _build_storage_path(store: ChatStore, user_id: str, thread_id: str, file_nam
     return folder / f"{uuid.uuid4()}{extension}"
 
 
-def _build_system_prompt(main_context: str, retrieval_context: str) -> list[dict[str, Any]]:
+def _build_system_prompt(
+    main_context: str,
+    retrieval_context: str,
+    web_search_enabled: bool = False,
+) -> list[dict[str, Any]]:
     parts = ["You are a helpful assistant."]
+    if web_search_enabled:
+        parts.append(
+            "Web search is available. For requests requiring current or live information (for example weather, news, prices, scores), "
+            "use web search and cite sources. Do not claim you cannot browse."
+        )
     if main_context.strip():
         parts.append(
             "Main Context (apply this context to all answers in this thread unless explicitly overridden by the user):\n"
@@ -358,6 +367,14 @@ async def _run_legacy_flow(
     messages = [{"role": message.role, "content": message.content} for message in (chat_request.messages or [])]
 
     prompt_messages = PromptTemplate.from_string("You are a helpful assistant").create_messages()
+    if use_anthropic and web_search_enabled:
+        prompt_messages = (
+            PromptTemplate.from_string(
+                "Web search is available. For requests requiring current or live information (for example weather, news, prices, scores), "
+                "use web search and cite sources. Do not claim you cannot browse."
+            ).create_messages()
+            + prompt_messages
+        )
     if search_index_manager is not None and chat_request.messages:
         context = await search_index_manager.search(chat_request)
         if context:
@@ -678,6 +695,7 @@ async def chat_stream_handler(
             system_messages = _build_system_prompt(
                 main_context=thread.get("main_context") or "",
                 retrieval_context=retrieval_context,
+                web_search_enabled=web_search_enabled and use_anthropic_model,
             )
 
             try:

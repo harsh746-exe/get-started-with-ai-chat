@@ -113,6 +113,9 @@ export function SettingsPanel({
           <Caption1 className={styles.sectionDescription}>
             Allow Claude to browse the web for current information and cite sources.
           </Caption1>
+          <Caption1 className={styles.sectionDescription}>
+            Enabling this will automatically switch to a Claude model when available.
+          </Caption1>
           <div className={styles.toggleRow}>
             <Label htmlFor="WebSearchToggle">Web search</Label>
             <Switch

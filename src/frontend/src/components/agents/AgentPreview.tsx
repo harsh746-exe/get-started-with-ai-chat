@@ -156,6 +156,20 @@ export function AgentPreview({ agentDetails }: IAgentPreviewProps): ReactNode {
     window.localStorage.setItem(WEB_SEARCH_STORAGE_KEY, isWebSearchEnabled ? "true" : "false");
   }, [isWebSearchEnabled]);
 
+  useEffect(() => {
+    if (!isWebSearchEnabled) {
+      return;
+    }
+    if (selectedModel.trim().startsWith("claude-")) {
+      return;
+    }
+    const claudeModel = availableModels.find((modelName) => modelName.startsWith("claude-"));
+    if (!claudeModel) {
+      return;
+    }
+    setSelectedModel(claudeModel);
+  }, [availableModels, isWebSearchEnabled, selectedModel]);
+
   const initializeThreads = async () => {
     try {
       setIsLoadingThread(true);
